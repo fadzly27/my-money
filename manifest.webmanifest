@@ -1,7 +1,10 @@
 {
+  "id": "./",
   "name": "My Money",
   "short_name": "My Money",
+  "description": "Simple offline personal money tracker",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f2f2f7",
   "theme_color": "#f2f2f7",

@@ -137,9 +137,6 @@
   .trio > div + div { border-left: 1px solid var(--sep); }
   .trio small { color: var(--muted); font-size: .76rem; }
   .trio b { font-weight: 600; font-size: .96rem; overflow-wrap: anywhere; }
-  .delta { font-size: .72rem; color: var(--muted); margin-top: 1px; }
-  .delta.good { color: var(--income); }
-  .delta.up { color: var(--warn); }
 
   /* Donut */
   .chart { background: var(--card); border-radius: 14px; padding: 18px 16px 6px; display: grid; gap: 14px; }
@@ -361,21 +358,9 @@
       </div>
     </div>
     <div class="trio">
-      <div>
-        <small>Spent</small>
-        <b class="num" id="sSpent">RM 0.00</b>
-        <span class="delta" id="sSpentDelta"></span>
-      </div>
-      <div>
-        <small>Income</small>
-        <b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b>
-        <span class="delta" id="sNetDelta"></span>
-      </div>
-      <div>
-        <small>Investment</small>
-        <b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b>
-        <span class="delta">Saved</span>
-      </div>
+      <div><small>Spent</small><b class="num" id="sSpent">RM 0.00</b></div>
+      <div><small>Income</small><b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b></div>
+      <div><small>Investment</small><b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b></div>
     </div>
   </section>
 
@@ -718,11 +703,6 @@
     }
     return n;
   }
-  function prevMonthKey(ym) {
-    const [y, m] = ym.split('-').map(Number);
-    const d = new Date(y, m - 2, 1);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-  }
   function formatDayHeading(iso) {
     if (iso === today()) return 'Today';
     if (iso === yesterday()) return 'Yesterday';
@@ -787,23 +767,9 @@
       if (t.jenis === 'masuk') { income += t.jumlah; if (asbIds.has(t.akaunId)) saved += t.jumlah; }
       if (t.jenis === 'pindah' && asbIds.has(t.keId) && !asbIds.has(t.dariId)) saved += t.jumlah;
     }
-    const prevSpent = txs.filter(t => (t.tarikh || '').startsWith(prevMonthKey(ui.month)) && t.jenis === 'belanja')
-      .reduce((s, t) => s + t.jumlah, 0);
-
     $('sSpent').textContent = fmt(spent);
     $('sIncome').textContent = fmt(income);
     $('sSaved').textContent = fmt(saved);
-    if (prevSpent > 0) {
-      const diff = spent - prevSpent;
-      const el = $('sSpentDelta');
-      el.textContent = diff <= 0 ? `${fmt(Math.abs(diff))} less vs last mo` : `+${fmt(diff)} vs last mo`;
-      el.className = 'delta ' + (diff <= 0 ? 'good' : 'up');
-    } else {
-      $('sSpentDelta').textContent = 'No prior month';
-      $('sSpentDelta').className = 'delta';
-    }
-    const netFlow = income - spent;
-    $('sNetDelta').textContent = income ? `Net ${netFlow >= 0 ? '+' : '−'}${fmt(Math.abs(netFlow))}` : 'This month';
 
     // Donut
     renderDonut(monthTx, spent, thisMonth, m);

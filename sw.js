@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-money-v3';
+const CACHE_NAME = 'my-money-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,10 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => Promise.all(
+        ASSETS.map((url) => fetch(new Request(url, { cache: 'reload' }))
+          .then((res) => { if (res && res.ok) return cache.put(url, res); }))
+      ))
       .then(() => self.skipWaiting())
   );
 });

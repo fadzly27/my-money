@@ -506,21 +506,6 @@
           <div><small>Income</small><b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b></div>
           <div><small>Investment</small><b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b></div>
         </div>
-        <div class="netflow-box" id="netflowBox">
-          <div class="netflow-top">
-            <span class="netflow-label">Net cashflow</span>
-            <div class="netflow-right">
-              <span class="ratio-pill num" id="ratioPill" hidden></span>
-              <span class="netflow-val num" id="sNet">RM 0.00</span>
-            </div>
-          </div>
-          <div class="flow-bar" id="flowBar">
-            <div class="fb-spent" id="fbSpent" style="width:0%"></div>
-            <div class="fb-invest" id="fbInvest" style="width:0%"></div>
-            <div class="fb-free" id="fbFree" style="width:0%"></div>
-          </div>
-          <div class="flow-legend num" id="flowLegend"></div>
-        </div>
       </div>
     </section>
 
@@ -1066,15 +1051,12 @@
 
     const asbIds = new Set(accounts.filter(a => a.jenis === 'asb').map(a => a.id));
     const monthTx = txs.filter(t => (t.tarikh || '').startsWith(ui.month));
-    const { spent, income, invest: saved, net: netFlow } = calcMonthTotals(ui.month, monthTx, asbIds);
+    const { spent, income, invest: saved } = calcMonthTotals(ui.month, monthTx, asbIds);
     $('sSpent').textContent = fmt(spent);
     $('sIncome').textContent = fmt(income);
     $('sSaved').textContent = fmt(saved);
 
-    // Net cashflow & savings ratio bar
-    renderNetFlow(spent, income, saved, netFlow);
-
-    // Money Flow Sankey & 6-Month Trend
+    // Money Flow Sankey & Trend
     renderSankey(monthTx, accounts, asbIds, spent, income, saved, accName);
     renderTrend(txs, asbIds, nowKey);
 

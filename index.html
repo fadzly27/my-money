@@ -132,11 +132,112 @@
   .month .arrows { display: flex; gap: 8px; }
   .month .round:disabled { opacity: .35; cursor: default; }
 
-  .trio { background: var(--card); border-radius: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary-card { background: var(--card); border-radius: 14px; overflow: hidden; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trio > div { padding: 12px 13px; display: grid; gap: 2px; min-width: 0; }
   .trio > div + div { border-left: 1px solid var(--sep); }
   .trio small { color: var(--muted); font-size: .76rem; }
   .trio b { font-weight: 600; font-size: .96rem; overflow-wrap: anywhere; }
+
+  /* Net cashflow & savings ratio bar */
+  .netflow-box { border-top: 1px solid var(--sep); padding: 12px 14px 14px; display: grid; gap: 8px; }
+  .netflow-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .netflow-label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+  .netflow-right { display: flex; align-items: center; gap: 8px; }
+  .netflow-val { font-weight: 700; font-size: .92rem; }
+  .netflow-val.pos { color: var(--income); }
+  .netflow-val.neg { color: var(--danger); }
+  .ratio-pill { font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-fg); }
+  .ratio-pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .flow-bar { height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; display: flex; gap: 2px; }
+  .flow-bar > div { height: 100%; transition: width .35s ease; }
+  .fb-spent { background: #e34948; }
+  .fb-invest { background: var(--asb); }
+  .fb-free { background: var(--income); }
+  .flow-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .76rem; color: var(--muted); }
+  .flow-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .flow-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Money Flow Sankey & 6-Month Trend cards */
+  .card-pad { background: var(--card); border-radius: 14px; padding: 14px 14px 12px; display: grid; gap: 12px; }
+  .sankey-wrap { width: 100%; overflow-x: auto; }
+  .sankey-svg { width: 100%; min-width: 310px; height: auto; display: block; }
+  .sankey-link { fill: none; stroke-opacity: .32; transition: stroke-opacity .15s; cursor: pointer; }
+  .sankey-link:hover, .sankey-link.hi { stroke-opacity: .74; }
+  .sankey-link.dim { stroke-opacity: .08; }
+  .sankey-tip {
+    background: var(--bg); border-radius: 10px; padding: 8px 12px;
+    font-size: .8rem; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sankey-tip strong { color: var(--fg); }
+  .transfer-strip { border-top: 1px solid var(--sep); padding-top: 10px; display: grid; gap: 6px; }
+  .transfer-strip-head { font-size: .74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .transfer-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .t-pill {
+    background: var(--bg); border-radius: 999px; padding: 5px 10px;
+    font-size: .78rem; color: var(--fg); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .t-pill b { color: var(--accent); font-weight: 600; }
+  .t-pill.inv b { color: var(--asb); }
+
+  /* 6-Month Trend — Apple-Wallet style */
+  .trend-seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--fill); border-radius: 10px; padding: 3px; gap: 3px; }
+  .trend-seg button {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 6px 4px; border-radius: 7px; font-size: .78rem; font-weight: 600;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+  .trend-seg button.on { background: var(--card); color: var(--fg); box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
+  .trend-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .trend-kpi { display: grid; gap: 2px; }
+  .trend-kpi small { font-size: .75rem; color: var(--muted); font-weight: 500; }
+  .trend-kpi-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .trend-kpi strong { font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .trend-delta { font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--muted); }
+  .trend-delta.good { background: var(--ok-bg); color: var(--ok-fg); }
+  .trend-delta.bad { background: #fdecec; color: var(--danger); }
+  .trend-avg { font-size: .74rem; color: var(--muted); text-align: right; }
+  .trend-avg b { color: var(--fg); font-weight: 600; }
+  .trend-bars-wrap { position: relative; padding-top: 20px; }
+  .trend-avg-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #c7c7cc; pointer-events: none; transition: bottom .3s ease; }
+  .trend-avg-tag { position: absolute; right: 2px; top: -17px; font-size: .68rem; font-weight: 600; color: var(--muted); background: rgb(255 255 255 / .9); padding: 0 4px; border-radius: 4px; }
+  .trend-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 128px; position: relative; z-index: 1; }
+  .tbar-col {
+    border: 0; background: transparent; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    gap: 6px; height: 100%; border-radius: 10px;
+  }
+  .tbar-val { font-size: .7rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .15s; }
+  .tbar-track { width: 100%; max-width: 34px; height: 86px; display: flex; align-items: flex-end; justify-content: center; }
+  .tbar-fill { width: 100%; border-radius: 10px 10px 6px 6px; min-height: 6px; transition: height .32s cubic-bezier(.22,1,.36,1), background .2s, opacity .2s; opacity: .32; }
+  .tbar-col:hover .tbar-fill { opacity: .58; }
+  .tbar-col.active .tbar-fill { opacity: 1; box-shadow: 0 4px 12px rgb(0 0 0 / .12); }
+  .tbar-col.active .tbar-val { color: var(--fg); font-weight: 700; }
+  .tbar-lbl { font-size: .74rem; font-weight: 500; color: var(--muted); padding: 2px 7px; border-radius: 999px; transition: background .15s, color .15s; }
+  .tbar-col.active .tbar-lbl { background: var(--fg); color: #fff; font-weight: 600; }
+
+  /* Per-account monthly flow card */
+  .acc-flow-card {
+    background: var(--card); border-radius: 14px; padding: 12px 14px;
+    display: grid; gap: 8px; border: 1.5px solid #d6e7ff;
+  }
+  .acc-flow-head { display: flex; align-items: center; justify-content: space-between; font-size: .82rem; }
+  .acc-flow-head strong { color: var(--fg); }
+  .acc-flow-head span { color: var(--muted); font-size: .76rem; }
+  .acc-flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .acc-flow-cell { background: var(--bg); border-radius: 10px; padding: 8px 10px; display: grid; gap: 2px; min-width: 0; }
+  .acc-flow-cell small { font-size: .72rem; color: var(--muted); }
+  .acc-flow-cell b { font-size: .88rem; overflow-wrap: anywhere; }
+
+  /* Quick account suggestion chips */
+  .suggest-wrap { display: grid; gap: 6px; }
+  .suggest-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .s-chip {
+    border: 0; background: var(--card); color: var(--fg); font-size: .8rem; font-weight: 500;
+    padding: 6px 11px; border-radius: 999px; box-shadow: 0 1px 2px rgb(0 0 0 / .05);
+  }
+  .s-chip:active { background: var(--fill); }
 
   /* Donut */
   .chart { background: var(--card); border-radius: 14px; padding: 18px 16px 6px; display: grid; gap: 14px; }
@@ -200,12 +301,14 @@
     background: var(--accent); color: #fff; font-weight: 600; font-size: 1rem;
     box-shadow: 0 6px 20px rgb(0 122 255 / .32);
     display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    transition: opacity .15s, transform .15s;
   }
   .fab svg { width: 18px; height: 18px; }
   .fab:active { transform: translateX(-50%) scale(.97); }
+  body.modal-open .fab { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
 
   /* Sheets */
-  .scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .34); display: grid; place-items: end center; z-index: 20; }
+  .scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .34); display: grid; place-items: end center; z-index: 30; }
   .sheet {
     background: var(--bg); width: 100%; max-width: 560px; max-height: 92%; overflow: auto;
     border-radius: 16px 16px 0 0;
@@ -289,7 +392,7 @@
     top: calc(14px + env(safe-area-inset-top, 0px));
     background: rgb(28 28 30 / .94); color: #fff;
     padding: 10px 18px; border-radius: 999px; font-size: .88rem;
-    z-index: 30; max-width: calc(100% - 32px);
+    z-index: 40; max-width: calc(100% - 32px);
     display: flex; align-items: center; gap: 12px;
     box-shadow: 0 8px 24px rgb(0 0 0 / .22);
   }
@@ -311,9 +414,6 @@
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
-      </button>
-      <button class="round" id="headerAdd" type="button" aria-label="Add transaction">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </div>
   </header>
@@ -357,10 +457,77 @@
         <button class="round" id="nextMonth" type="button" aria-label="Next month">›</button>
       </div>
     </div>
-    <div class="trio">
-      <div><small>Spent</small><b class="num" id="sSpent">RM 0.00</b></div>
-      <div><small>Income</small><b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b></div>
-      <div><small>Investment</small><b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b></div>
+    <div class="summary-card">
+      <div class="trio">
+        <div><small>Spent</small><b class="num" id="sSpent">RM 0.00</b></div>
+        <div><small>Income</small><b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b></div>
+        <div><small>Investment</small><b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b></div>
+      </div>
+      <div class="netflow-box" id="netflowBox">
+        <div class="netflow-top">
+          <span class="netflow-label">Net cashflow</span>
+          <div class="netflow-right">
+            <span class="ratio-pill num" id="ratioPill" hidden></span>
+            <span class="netflow-val num" id="sNet">RM 0.00</span>
+          </div>
+        </div>
+        <div class="flow-bar" id="flowBar">
+          <div class="fb-spent" id="fbSpent" style="width:0%"></div>
+          <div class="fb-invest" id="fbInvest" style="width:0%"></div>
+          <div class="fb-free" id="fbFree" style="width:0%"></div>
+        </div>
+        <div class="flow-legend num" id="flowLegend"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-title">Money Flow</span>
+      <span class="group-hint">Tap flow to inspect</span>
+    </div>
+    <div class="card-pad" id="sankeyCard">
+      <div class="sankey-wrap" id="sankeyWrap">
+        <svg class="sankey-svg" id="sankeySvg" viewBox="0 0 520 250" role="img" aria-label="Monthly money flow"></svg>
+      </div>
+      <div class="sankey-tip" id="sankeyTip">
+        <span>Tap any flow path to see exact amount.</span>
+        <strong class="num"></strong>
+      </div>
+      <div class="transfer-strip" id="transferStrip" hidden>
+        <div class="transfer-strip-head">Internal Transfers</div>
+        <div class="transfer-pills" id="transferPills"></div>
+      </div>
+      <div class="empty" id="sankeyEmpty" hidden>Record income, expenses, or transfers to see your money flow.</div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-title">6-Month Trend</span>
+      <span class="group-hint">Tap month to jump</span>
+    </div>
+    <div class="card-pad" style="gap:14px;">
+      <div class="trend-seg" id="trendSeg" role="tablist" aria-label="Trend metric">
+        <button type="button" data-metric="spent" class="on">Spent</button>
+        <button type="button" data-metric="income">Income</button>
+        <button type="button" data-metric="invest">Invest</button>
+        <button type="button" data-metric="net">Net</button>
+      </div>
+      <div class="trend-top">
+        <div class="trend-kpi">
+          <small id="trendKpiLabel">This Month · Spent</small>
+          <div class="trend-kpi-row">
+            <strong class="num" id="trendKpiVal">RM 0.00</strong>
+            <span class="trend-delta num" id="trendDelta" hidden></span>
+          </div>
+        </div>
+        <div class="trend-avg num" id="trendAvg">6-mo avg<br><b>RM 0</b></div>
+      </div>
+      <div class="trend-bars-wrap">
+        <div class="trend-avg-line" id="trendAvgLine"><span class="trend-avg-tag num" id="trendAvgTag">avg</span></div>
+        <div class="trend-bars" id="trendBars"></div>
+      </div>
     </div>
   </section>
 
@@ -389,6 +556,26 @@
         <input class="search-input" id="txSearch" type="search" placeholder="Search notes, category, or bank…" autocomplete="off" aria-label="Search transactions">
       </div>
       <div class="chips" id="filterChips"></div>
+    </div>
+    <div class="acc-flow-card" id="accFlowCard" hidden>
+      <div class="acc-flow-head">
+        <strong id="accFlowName">Account Flow</strong>
+        <span id="accFlowMonth"></span>
+      </div>
+      <div class="acc-flow-grid num">
+        <div class="acc-flow-cell">
+          <small>In</small>
+          <b id="accFlowIn" style="color:var(--income)">+RM 0.00</b>
+        </div>
+        <div class="acc-flow-cell">
+          <small>Out</small>
+          <b id="accFlowOut" style="color:var(--danger)">−RM 0.00</b>
+        </div>
+        <div class="acc-flow-cell">
+          <small>Net Change</small>
+          <b id="accFlowNet">RM 0.00</b>
+        </div>
+      </div>
     </div>
     <div class="tx-days" id="txList"></div>
   </section>
@@ -456,15 +643,13 @@
       <div class="field">
         <label for="accName">Name</label>
         <input id="accName" type="text" list="bankList" maxlength="40" placeholder="e.g. Maybank" autocomplete="off">
-        <datalist id="bankList">
-          <option value="RHB"><option value="Maybank"><option value="Bank Islam"><option value="RYT Bank">
-          <option value="Touch 'n Go eWallet"><option value="Cash"><option value="CIMB"><option value="GXBank">
-          <option value="Public Bank"><option value="Hong Leong"><option value="AmBank"><option value="BSN">
-          <option value="Bank Rakyat"><option value="Affin Bank">
-          <option value="ASB"><option value="Investment"><option value="Tabung Haji"><option value="Unit trust"><option value="Gold">
-        </datalist>
+        <datalist id="bankList"></datalist>
       </div>
       <div class="field"><label for="accBal" id="lblBal">Balance (RM)</label><input id="accBal" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+    </div>
+    <div class="suggest-wrap" id="accSuggestWrap">
+      <span class="group-title" style="padding:0 4px;">Quick suggestions</span>
+      <div class="suggest-chips" id="accSuggest"></div>
     </div>
     <div class="err" id="accErr" role="alert"></div>
     <div class="list" id="accDeleteWrap" hidden>
@@ -724,12 +909,36 @@
     return `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`;
   }
 
+  const BANK_SUGGESTIONS = ['RHB', 'Maybank', 'Bank Islam', 'RYT Bank', "Touch 'n Go eWallet", 'Cash', 'CIMB', 'GXBank', 'Public Bank', 'Hong Leong', 'AmBank', 'BSN', 'Bank Rakyat', 'Affin Bank'];
+  const INV_SUGGESTIONS = ['ASB', 'Tabung Haji', 'Unit trust', 'Gold', 'Investment'];
+  const CAT_HEX = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
+  const catHex = (k) => { const i = CATEGORIES.indexOf(k); return i >= 0 && i < CAT_HEX.length ? CAT_HEX[i] : '#a1a1a6'; };
+  const fmtShort = (sen) => 'RM ' + Math.round((sen || 0) / 100).toLocaleString('en-MY');
+  const monthKeyOf = (y, m) => `${y}-${String(m).padStart(2, '0')}`;
+  const addMonths = (ym, delta) => {
+    const [y, m] = ym.split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    return monthKeyOf(d.getFullYear(), d.getMonth() + 1);
+  };
+  function calcMonthTotals(ym, txs, asbIds) {
+    let spent = 0, income = 0, invest = 0;
+    for (const t of txs) {
+      if (!(t.tarikh || '').startsWith(ym)) continue;
+      const j = t.jumlah || 0;
+      if (t.jenis === 'belanja') spent += j;
+      else if (t.jenis === 'masuk') { income += j; if (asbIds.has(t.akaunId)) invest += j; }
+      else if (t.jenis === 'pindah' && asbIds.has(t.keId) && !asbIds.has(t.dariId)) invest += j;
+    }
+    return { spent, income, invest, net: income - spent };
+  }
+
   // ---------- UI State & Render ----------
   const ui = {
     month: today().slice(0, 7),
     activeCat: null,
     filterAcc: 'all',
     search: '',
+    trendMetric: 'spent',
     editingTxId: null,
     editingAccId: null,
     confirmAccDel: false,
@@ -774,15 +983,17 @@
 
     const asbIds = new Set(accounts.filter(a => a.jenis === 'asb').map(a => a.id));
     const monthTx = txs.filter(t => (t.tarikh || '').startsWith(ui.month));
-    let spent = 0, income = 0, saved = 0;
-    for (const t of monthTx) {
-      if (t.jenis === 'belanja') spent += t.jumlah;
-      if (t.jenis === 'masuk') { income += t.jumlah; if (asbIds.has(t.akaunId)) saved += t.jumlah; }
-      if (t.jenis === 'pindah' && asbIds.has(t.keId) && !asbIds.has(t.dariId)) saved += t.jumlah;
-    }
+    const { spent, income, invest: saved, net: netFlow } = calcMonthTotals(ui.month, monthTx, asbIds);
     $('sSpent').textContent = fmt(spent);
     $('sIncome').textContent = fmt(income);
     $('sSaved').textContent = fmt(saved);
+
+    // Net cashflow & savings ratio bar
+    renderNetFlow(spent, income, saved, netFlow);
+
+    // Money Flow Sankey & 6-Month Trend
+    renderSankey(monthTx, accounts, asbIds, spent, income, saved, accName);
+    renderTrend(txs, asbIds, nowKey);
 
     // Donut
     renderDonut(monthTx, spent, thisMonth, m);
@@ -798,6 +1009,31 @@
       chips.unshift(`<button type="button" class="chip cat-filter" id="clearCatChip">${esc(ui.activeCat)} ×</button>`);
     }
     $('filterChips').innerHTML = chips.join('');
+
+    // Per-account monthly flow summary card
+    const accFlowCard = $('accFlowCard');
+    if (ui.filterAcc !== 'all' && monthTx.length) {
+      let inSen = 0, outSen = 0;
+      for (const t of monthTx) {
+        const j = t.jumlah || 0;
+        if (t.jenis === 'masuk' && t.akaunId === ui.filterAcc) inSen += j;
+        else if (t.jenis === 'belanja' && t.akaunId === ui.filterAcc) outSen += j;
+        else if (t.jenis === 'pindah') {
+          if (t.keId === ui.filterAcc) inSen += j;
+          if (t.dariId === ui.filterAcc) outSen += j;
+        }
+      }
+      const accNet = inSen - outSen;
+      $('accFlowName').textContent = `${accName(ui.filterAcc)} · Monthly Flow`;
+      $('accFlowMonth').textContent = thisMonth ? 'This Month' : `${MONTHS[m - 1]} ${y}`;
+      $('accFlowIn').textContent = '+' + fmt(inSen);
+      $('accFlowOut').textContent = '−' + fmt(outSen);
+      $('accFlowNet').textContent = (accNet >= 0 ? '+' : '−') + fmt(Math.abs(accNet));
+      $('accFlowNet').style.color = accNet >= 0 ? 'var(--income)' : 'var(--danger)';
+      accFlowCard.hidden = false;
+    } else {
+      accFlowCard.hidden = true;
+    }
 
     // Filtered & day-grouped transactions
     const q = ui.search.trim().toLowerCase();
@@ -861,6 +1097,303 @@
     }
   }
 
+  // ---------- Net Cashflow Bar ----------
+  function renderNetFlow(spent, income, saved, netFlow) {
+    const netEl = $('sNet');
+    const pill = $('ratioPill');
+    const bar = $('flowBar');
+    const legend = $('flowLegend');
+    const hasData = spent > 0 || income > 0 || saved > 0;
+
+    if (!hasData) {
+      netEl.textContent = fmt(0);
+      netEl.className = 'netflow-val num';
+      pill.hidden = true;
+      bar.hidden = true;
+      legend.innerHTML = '<span>No cashflow recorded for this month.</span>';
+      return;
+    }
+
+    bar.hidden = false;
+    netEl.textContent = (netFlow >= 0 ? '+' : '−') + fmt(Math.abs(netFlow));
+    netEl.className = 'netflow-val num ' + (netFlow >= 0 ? 'pos' : 'neg');
+
+    const freeCash = Math.max(0, income - spent - saved);
+    const denom = Math.max(income, spent + saved, 1);
+    const pSpent = Math.round((spent / denom) * 100);
+    const pInv = Math.round((saved / denom) * 100);
+    const pFree = Math.max(0, 100 - pSpent - pInv);
+
+    $('fbSpent').style.width = pSpent + '%';
+    $('fbInvest').style.width = pInv + '%';
+    $('fbFree').style.width = pFree + '%';
+
+    if (income > 0) {
+      const keptPct = Math.round(((income - spent) / income) * 100);
+      pill.textContent = keptPct >= 0 ? `${keptPct}% kept` : `${Math.abs(keptPct)}% over`;
+      pill.className = 'ratio-pill num' + (keptPct < 15 ? ' warn' : '');
+      pill.hidden = false;
+    } else {
+      pill.hidden = true;
+    }
+
+    legend.innerHTML = `
+      <span><i style="background:#e34948"></i>Spent ${pSpent}%</span>
+      <span><i style="background:var(--asb)"></i>Invested ${pInv}%</span>
+      <span><i style="background:var(--income)"></i>Unspent ${pFree}% (${fmtShort(freeCash)})</span>
+    `;
+  }
+
+  // ---------- Money Flow Sankey ----------
+  function renderSankey(monthTx, accounts, asbIds, spent, income, saved, accName) {
+    const svg = $('sankeySvg');
+    const wrap = $('sankeyWrap');
+    const tip = $('sankeyTip');
+    const empty = $('sankeyEmpty');
+    const tStrip = $('transferStrip');
+    const tPills = $('transferPills');
+    svg.innerHTML = '';
+
+    if (!monthTx.length) {
+      wrap.hidden = true;
+      tip.hidden = true;
+      tStrip.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    wrap.hidden = false;
+    tip.hidden = false;
+    empty.hidden = true;
+    tip.innerHTML = '<span>Tap any flow path to see exact amount.</span><strong class="num"></strong>';
+
+    const W = 520, H = 250, padY = 14, nodeW = 12;
+    const colX = [10, 206, 408];
+    const accIn = {}, accOut = {};
+    for (const t of monthTx) {
+      const j = t.jumlah || 0;
+      if (t.jenis === 'masuk') accIn[t.akaunId] = (accIn[t.akaunId] || 0) + j;
+      else if (t.jenis === 'belanja') accOut[t.akaunId] = (accOut[t.akaunId] || 0) + j;
+      else if (t.jenis === 'pindah') {
+        accIn[t.keId] = (accIn[t.keId] || 0) + j;
+        accOut[t.dariId] = (accOut[t.dariId] || 0) + j;
+      }
+    }
+
+    const totalBase = Math.max(income, spent + saved, 1);
+    const leftLabel = income > 0 ? 'Income' : 'Balances';
+    const leftColor = income > 0 ? '#248a3d' : '#007aff';
+    const leftNodes = [{ id: 'L_src', label: leftLabel, value: income > 0 ? income : totalBase, color: leftColor }];
+
+    const activeAccIds = [...new Set([...Object.keys(accIn), ...Object.keys(accOut)])].filter(Boolean);
+    const midNodes = activeAccIds.slice(0, 6).map(id => {
+      const val = Math.max(accIn[id] || 0, accOut[id] || 0, 1);
+      return { id: 'M_' + id, accId: id, label: accName(id), value: val, color: asbIds.has(id) ? '#5856d6' : '#007aff' };
+    });
+
+    const byCat = {};
+    for (const t of monthTx) {
+      if (t.jenis === 'belanja') {
+        const k = catName(t.kategori);
+        byCat[k] = (byCat[k] || 0) + (t.jumlah || 0);
+      }
+    }
+    const rightNodes = Object.entries(byCat)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([cat, val]) => ({ id: 'R_' + cat, label: cat, value: val, color: catHex(cat) }));
+    if (saved > 0) rightNodes.push({ id: 'R_inv', label: 'Investment', value: saved, color: '#5856d6' });
+    const unspent = Math.max(0, income - spent - saved);
+    if (unspent > 0) rightNodes.push({ id: 'R_free', label: 'Unspent', value: unspent, color: '#248a3d' });
+
+    function layoutCol(nodes, x) {
+      if (!nodes.length) return;
+      const sum = nodes.reduce((s, n) => s + n.value, 0) || 1;
+      const gap = 10;
+      const availH = H - padY * 2 - gap * Math.max(0, nodes.length - 1);
+      let y = padY;
+      for (const n of nodes) {
+        n.x = x; n.y = y;
+        n.h = Math.max(14, (n.value / sum) * availH);
+        n.outOff = 0; n.inOff = 0;
+        y += n.h + gap;
+      }
+    }
+    layoutCol(leftNodes, colX[0]);
+    layoutCol(midNodes, colX[1]);
+    layoutCol(rightNodes, colX[2]);
+
+    const nodeMap = Object.fromEntries([...leftNodes, ...midNodes, ...rightNodes].map(n => [n.id, n]));
+    const links = [];
+
+    for (const mn of midNodes) {
+      const val = income > 0 ? (accIn[mn.accId] || accOut[mn.accId] || 0) : (accOut[mn.accId] || accIn[mn.accId] || 0);
+      if (val > 0) links.push({ from: 'L_src', to: mn.id, value: val, color: leftColor, desc: `${leftLabel} → ${mn.label}` });
+    }
+    for (const t of monthTx) {
+      if (t.jenis !== 'belanja') continue;
+      const cat = catName(t.kategori);
+      const fromId = 'M_' + t.akaunId, toId = 'R_' + cat;
+      if (!nodeMap[fromId] || !nodeMap[toId]) continue;
+      const ex = links.find(l => l.from === fromId && l.to === toId);
+      if (ex) ex.value += t.jumlah || 0;
+      else links.push({ from: fromId, to: toId, value: t.jumlah || 0, color: catHex(cat), desc: `${accName(t.akaunId)} → ${cat}` });
+    }
+    if (saved > 0 && nodeMap['R_inv']) {
+      const invNode = midNodes.find(n => asbIds.has(n.accId)) || midNodes[0];
+      if (invNode) links.push({ from: invNode.id, to: 'R_inv', value: saved, color: '#5856d6', desc: `${invNode.label} → Investment` });
+    }
+    if (unspent > 0 && nodeMap['R_free'] && midNodes.length) {
+      const bankNode = midNodes.find(n => !asbIds.has(n.accId)) || midNodes[0];
+      links.push({ from: bankNode.id, to: 'R_free', value: unspent, color: '#248a3d', desc: `${bankNode.label} → Unspent` });
+    }
+
+    const linkEls = [];
+    for (const l of links) {
+      const a = nodeMap[l.from], b = nodeMap[l.to];
+      if (!a || !b) continue;
+      const sw = Math.max(3, Math.min(a.h, b.h, (l.value / totalBase) * 105));
+      const y1 = a.y + Math.min(a.h - sw / 2, a.outOff + sw / 2);
+      const y2 = b.y + Math.min(b.h - sw / 2, b.inOff + sw / 2);
+      a.outOff += sw * 0.65;
+      b.inOff += sw * 0.65;
+      const x1 = a.x + nodeW, x2 = b.x, mx = (x1 + x2) / 2;
+
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      p.setAttribute('stroke', l.color);
+      p.setAttribute('stroke-width', sw.toFixed(1));
+      p.setAttribute('class', 'sankey-link');
+      const hi = () => {
+        linkEls.forEach(x => { x.classList.remove('hi'); x.classList.add('dim'); });
+        p.classList.remove('dim'); p.classList.add('hi');
+        const pct = Math.round((l.value / totalBase) * 100);
+        tip.innerHTML = `<span><b>${esc(l.desc)}</b> (${pct}%)</span><strong class="num">${fmt(l.value)}</strong>`;
+      };
+      p.addEventListener('mouseenter', hi);
+      p.addEventListener('click', hi);
+      svg.appendChild(p);
+      linkEls.push(p);
+    }
+    svg.onmouseleave = () => {
+      linkEls.forEach(x => x.classList.remove('hi', 'dim'));
+      tip.innerHTML = '<span>Tap any flow path to see exact amount.</span><strong class="num"></strong>';
+    };
+
+    for (const n of [...leftNodes, ...midNodes, ...rightNodes]) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', n.x); r.setAttribute('y', n.y);
+      r.setAttribute('width', nodeW); r.setAttribute('height', n.h);
+      r.setAttribute('rx', 4); r.setAttribute('fill', n.color);
+      g.appendChild(r);
+
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', n.x + nodeW + 6);
+      t.setAttribute('y', n.y + n.h / 2 - 2);
+      t.setAttribute('font-size', '11');
+      t.setAttribute('font-weight', '600');
+      t.setAttribute('fill', '#1c1c1e');
+      t.textContent = n.label.length > 13 ? n.label.slice(0, 12) + '…' : n.label;
+      g.appendChild(t);
+
+      const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      sub.setAttribute('x', n.x + nodeW + 6);
+      sub.setAttribute('y', n.y + n.h / 2 + 11);
+      sub.setAttribute('font-size', '10');
+      sub.setAttribute('fill', '#6c6c70');
+      sub.textContent = fmtShort(n.value);
+      g.appendChild(sub);
+      svg.appendChild(g);
+    }
+
+    // Internal transfers strip
+    const transfers = monthTx.filter(t => t.jenis === 'pindah');
+    if (!transfers.length) {
+      tStrip.hidden = true;
+    } else {
+      tStrip.hidden = false;
+      tPills.innerHTML = transfers.map(t =>
+        `<span class="t-pill num ${asbIds.has(t.keId) ? 'inv' : ''}">${esc(accName(t.dariId))} → ${esc(accName(t.keId))} <b>${fmtShort(t.jumlah)}</b></span>`
+      ).join('');
+    }
+  }
+
+  // ---------- 6-Month Trend (Apple-Wallet Style) ----------
+  const TREND_META = {
+    spent:  { label: 'Spent',      color: '#e34948', lowerIsBetter: true },
+    income: { label: 'Income',     color: '#248a3d', lowerIsBetter: false },
+    invest: { label: 'Investment', color: '#5856d6', lowerIsBetter: false },
+    net:    { label: 'Net Flow',   color: '#007aff', lowerIsBetter: false }
+  };
+
+  $('trendSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-metric]'); if (!btn) return;
+    ui.trendMetric = btn.dataset.metric;
+    $('trendSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+    render();
+  });
+
+  function renderTrend(txs, asbIds, nowKey) {
+    const meta = TREND_META[ui.trendMetric];
+    // Anchor 6-month window to current real month unless user navigated earlier than window
+    const minDefault = addMonths(nowKey, -5);
+    const endKey = ui.month < minDefault ? addMonths(ui.month, 5) : nowKey;
+    const months = [];
+    for (let i = -5; i <= 0; i++) {
+      const ym = addMonths(endKey, i);
+      const [yy, mm] = ym.split('-').map(Number);
+      const totals = calcMonthTotals(ym, txs, asbIds);
+      months.push({ ym, short: MONTHS[mm - 1].slice(0, 3), label: `${MONTHS[mm - 1]} ${yy}`, val: totals[ui.trendMetric] });
+    }
+
+    const activeIdx = Math.max(0, months.findIndex(x => x.ym === ui.month));
+    const cur = months[activeIdx];
+    const prev = activeIdx > 0 ? months[activeIdx - 1] : null;
+    const maxVal = Math.max(...months.map(d => Math.max(0, d.val)), 10000);
+    const avgVal = months.reduce((s, d) => s + d.val, 0) / months.length;
+
+    $('trendKpiLabel').textContent = `${cur.ym === nowKey ? 'This Month' : cur.label} · ${meta.label}`;
+    $('trendKpiVal').textContent = (cur.val < 0 ? '−' : '') + fmt(Math.abs(cur.val));
+    $('trendKpiVal').style.color = cur.val < 0 ? 'var(--danger)' : meta.color;
+    $('trendAvg').innerHTML = `6-mo avg<br><b>${fmtShort(avgVal)}</b>`;
+
+    const deltaEl = $('trendDelta');
+    if (prev && Math.abs(prev.val) > 0) {
+      const pct = Math.round(((cur.val - prev.val) / Math.abs(prev.val)) * 100);
+      const arrow = pct > 0 ? '▲' : (pct < 0 ? '▼' : '•');
+      const isGood = meta.lowerIsBetter ? pct <= 0 : pct >= 0;
+      deltaEl.textContent = pct === 0 ? `Same vs ${prev.short}` : `${arrow} ${Math.abs(pct)}% vs ${prev.short}`;
+      deltaEl.className = 'trend-delta num ' + (pct === 0 ? '' : (isGood ? 'good' : 'bad'));
+      deltaEl.hidden = false;
+    } else {
+      deltaEl.hidden = true;
+    }
+
+    const barTrackH = 86;
+    const avgPx = 26 + Math.max(0, Math.min(barTrackH, (Math.max(0, avgVal) / maxVal) * barTrackH));
+    $('trendAvgLine').style.bottom = avgPx + 'px';
+    $('trendAvgTag').textContent = 'avg ' + fmtShort(avgVal);
+
+    $('trendBars').innerHTML = months.map(d => {
+      const rmVal = Math.round(d.val / 100);
+      const compact = Math.abs(rmVal) >= 1000 ? (rmVal / 1000).toFixed(1) + 'k' : String(rmVal);
+      const hPct = d.val > 0 ? Math.max(7, Math.round((d.val / maxVal) * 100)) : 5;
+      const barCol = d.val < 0 ? '#d70015' : meta.color;
+      return `<button type="button" class="tbar-col ${d.ym === ui.month ? 'active' : ''}" data-tmonth="${d.ym}">
+        <span class="tbar-val num">${compact}</span>
+        <div class="tbar-track"><div class="tbar-fill" style="height:${hPct}%;background:${barCol};"></div></div>
+        <span class="tbar-lbl">${d.short}</span>
+      </button>`;
+    }).join('');
+  }
+
+  $('trendBars').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tmonth]'); if (!btn) return;
+    ui.month = btn.dataset.tmonth;
+    ui.activeCat = null;
+    render();
+  });
+
   // ---------- Donut ----------
   function renderDonut(monthTx, spent, thisMonth, m) {
     const byCat = {};
@@ -917,9 +1450,12 @@
     ui.filterAcc = btn.dataset.facc; render();
   });
 
-  // Sheets
-  function openSheet(id, focusId) { $(id).hidden = false; if (focusId) setTimeout(() => $(focusId).focus(), 60); }
-  function closeSheet(id) { $(id).hidden = true; if (id === 'setScrim') { pendingRestore = null; $('restoreConfirm').hidden = true; } }
+  // Sheets (hide floating Add button cleanly while any modal is open)
+  function syncModalState() {
+    document.body.classList.toggle('modal-open', !!document.querySelector('.scrim:not([hidden])'));
+  }
+  function openSheet(id, focusId) { $(id).hidden = false; syncModalState(); if (focusId) setTimeout(() => $(focusId).focus(), 60); }
+  function closeSheet(id) { $(id).hidden = true; syncModalState(); if (id === 'setScrim') { pendingRestore = null; $('restoreConfirm').hidden = true; } }
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeSheet(b.dataset.close)));
   document.querySelectorAll('.scrim').forEach(s => s.addEventListener('click', (e) => { if (e.target === s) closeSheet(s.id); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.scrim:not([hidden])').forEach(s => closeSheet(s.id)); });
@@ -978,7 +1514,10 @@
         $('txAccount').value = existing.akaunId;
       }
     } else {
-      if (lastExpenseAcc && base.akaun.some(a => a.id === lastExpenseAcc)) $('txAccount').value = lastExpenseAcc;
+      const firstBank = base.akaun.find(a => a.jenis !== 'asb');
+      const lastValidBank = lastExpenseAcc ? base.akaun.find(a => a.id === lastExpenseAcc && a.jenis !== 'asb') : null;
+      const defaultAcc = lastValidBank || firstBank || base.akaun[0];
+      if (defaultAcc) $('txAccount').value = defaultAcc.id;
       if ($('txTo').value === $('txAccount').value && base.akaun.length > 1) {
         const other = base.akaun.find(a => a.jenis === 'asb' && a.id !== $('txAccount').value) || base.akaun.find(a => a.id !== $('txAccount').value);
         if (other) $('txTo').value = other.id;
@@ -989,7 +1528,6 @@
   }
 
   $('fab').addEventListener('click', () => openTx(null));
-  $('headerAdd').addEventListener('click', () => openTx(null));
   $('txList').addEventListener('click', (e) => {
     const row = e.target.closest('[data-tx]'); if (!row) return;
     openTx(row.dataset.tx);
@@ -1045,6 +1583,18 @@
   });
 
   // ---------- Account sheet ----------
+  function renderAccSuggestions(kind) {
+    const items = kind === 'asb' ? INV_SUGGESTIONS : BANK_SUGGESTIONS;
+    $('accName').placeholder = kind === 'asb' ? 'e.g. ASB, Tabung Haji' : 'e.g. Maybank, RHB';
+    $('bankList').innerHTML = items.map(v => `<option value="${esc(v)}">`).join('');
+    $('accSuggest').innerHTML = items.slice(0, 8).map(v => `<button type="button" class="s-chip" data-sname="${esc(v)}">${esc(v)}</button>`).join('');
+  }
+  $('accSuggest').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sname]'); if (!b) return;
+    $('accName').value = b.dataset.sname;
+    $('accBal').focus();
+  });
+
   function openAccount(id, type) {
     const editing = id ? base.akaun.find(a => a.id === id) : null;
     ui.editingAccId = editing ? editing.id : null;
@@ -1052,7 +1602,8 @@
     $('accTitle').textContent = editing ? 'Edit Account' : 'New Account';
     const kind = editing ? editing.jenis : (type || 'bank');
     document.querySelector(`input[name="accType"][value="${kind}"]`).checked = true;
-    $('accName').placeholder = kind === 'asb' ? 'e.g. Investment' : 'e.g. Maybank';
+    renderAccSuggestions(kind);
+    $('accSuggestWrap').hidden = !!editing;
     $('accName').value = editing ? editing.nama : '';
     $('accBal').value = editing ? (((editing.bakiAwal || 0) + net(editing.id, base.transaksi)) / 100).toFixed(2) : '';
     $('lblBal').textContent = editing ? 'Actual balance' : 'Balance (RM)';
@@ -1066,7 +1617,7 @@
     if (e.target.closest('#addAccountRow')) openAccount(null);
   });
   document.querySelectorAll('input[name="accType"]').forEach(r => r.addEventListener('change', () => {
-    $('accName').placeholder = r.value === 'asb' ? 'e.g. Investment' : 'e.g. Maybank';
+    renderAccSuggestions(r.value);
   }));
 
   $('accountForm').addEventListener('submit', (e) => {

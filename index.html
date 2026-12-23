@@ -489,7 +489,7 @@
         <span class="group-title">Accounts</span>
         <span class="group-hint">Tap to edit</span>
       </div>
-      <div id="accountList"></div>
+      <div class="list" id="accountList"></div>
     </section>
 
     <section class="group">
@@ -1042,20 +1042,17 @@
     $('sBank').textContent = money(bank);
     $('sAsb').textContent = money(asb);
 
-    // Accounts (compact 2-column grid)
-    if (!accounts.length) {
-      $('accountList').innerHTML = '<div class="list"><div class="empty">Add each bank with its current balance, and an investment account to track savings.</div><button type="button" class="row link" id="addAccountRow">+ Add Account</button></div>';
-    } else {
-      const tiles = accounts.map(a => {
-        const b = bal(a);
-        const ini = esc(a.nama.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '•');
-        return `<button type="button" class="acc-tile" data-acc="${esc(a.id)}">
-          <div class="acc-tile-top"><span class="badge ${a.jenis === 'asb' ? 'asb' : ''}" aria-hidden="true">${ini}</span><span class="acc-tile-name">${esc(a.nama)}</span></div>
-          <div class="acc-tile-bal num ${b < 0 && !hidden ? 'neg' : ''}">${money(b)}</div></button>`;
-      }).join('');
-      const fullCls = accounts.length % 2 === 0 ? ' full' : '';
-      $('accountList').innerHTML = `<div class="acc-grid">${tiles}<button type="button" class="acc-tile add-tile${fullCls}" id="addAccountRow">+ Add Account</button></div>`;
-    }
+    // Accounts (classic single-column grouped list)
+    const rows = accounts.map(a => {
+      const b = bal(a);
+      const ini = esc(a.nama.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '•');
+      return `<button type="button" class="row" data-acc="${esc(a.id)}">
+        <span class="badge ${a.jenis === 'asb' ? 'asb' : ''}" aria-hidden="true">${ini}</span>
+        <span class="main"><strong>${esc(a.nama)}</strong><small>${a.jenis === 'asb' ? 'Investment' : 'Bank / e-wallet'}</small></span>
+        <span class="end num ${b < 0 && !hidden ? 'neg' : ''}">${money(b)}</span><span class="chev" aria-hidden="true">›</span></button>`;
+    }).join('');
+    const emptyAcc = accounts.length ? '' : '<div class="empty">Add each bank with its current balance, and an investment account to track savings.</div>';
+    $('accountList').innerHTML = emptyAcc + rows + '<button type="button" class="row link" id="addAccountRow">+ Add Account</button>';
 
     // Month summary
     const [y, m] = ui.month.split('-').map(Number);

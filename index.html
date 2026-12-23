@@ -55,8 +55,9 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Header */
-  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
-  h1 { margin: 0; font-size: 2.05rem; font-weight: 700; letter-spacing: -.02em; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+  .title-block { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  h1 { margin: 0; font-size: 1.8rem; font-weight: 700; letter-spacing: -.02em; }
   .top-actions { display: flex; align-items: center; gap: 8px; }
   .round {
     width: 36px; height: 36px; border-radius: 50%; border: 0;
@@ -69,21 +70,37 @@
   .round svg { width: 18px; height: 18px; }
   .round.muted-icon { color: var(--muted); }
 
-  /* Offline / PWA status pill */
-  .pill {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 9px 14px; border-radius: 12px; font-size: .82rem; font-weight: 500;
-    background: var(--ok-bg); color: var(--ok-fg);
-    margin-top: -8px;
+  /* Compact Offline / PWA status badge in header */
+  .offline-mini {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600;
+    background: var(--ok-bg); color: var(--ok-fg); white-space: nowrap;
   }
-  .pill.offline { background: var(--warn-bg); color: var(--warn); }
-  .pill.neutral { background: var(--fill); color: var(--muted); }
-  .pill-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-  .pill-badge {
-    font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-    background: rgb(0 0 0 / .06); white-space: nowrap; flex: none;
+  .offline-mini.offline { background: var(--warn-bg); color: var(--warn); }
+  .offline-mini.neutral { background: var(--fill); color: var(--muted); }
+  .offline-mini .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+
+  .tab-view { display: grid; gap: 18px; }
+
+  /* Compact 2-column Accounts grid */
+  .acc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .acc-tile {
+    border: 0; background: var(--card); border-radius: 14px; padding: 11px 13px;
+    text-align: left; display: grid; gap: 5px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .03);
+    transition: transform .1s, background .15s;
   }
+  .acc-tile:active { transform: scale(.98); background: var(--fill); }
+  .acc-tile-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .acc-tile .badge { width: 26px; height: 26px; border-radius: 7px; font-size: .66rem; }
+  .acc-tile-name { font-size: .84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc-tile-bal { font-size: .98rem; font-weight: 700; overflow-wrap: anywhere; }
+  .acc-tile.add-tile {
+    border: 1.5px dashed #c7c7cc; background: transparent;
+    place-content: center; text-align: center; color: var(--accent);
+    font-size: .84rem; font-weight: 600; min-height: 66px; box-shadow: none;
+  }
+  .acc-tile.add-tile.full { grid-column: 1 / -1; }
 
   /* Hero */
   .hero { background: var(--card); border-radius: 18px; padding: 18px 18px 16px; display: grid; gap: 4px; }
@@ -202,19 +219,27 @@
   .trend-bars-wrap { position: relative; padding-top: 20px; }
   .trend-avg-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #c7c7cc; pointer-events: none; transition: bottom .3s ease; }
   .trend-avg-tag { position: absolute; right: 2px; top: -17px; font-size: .68rem; font-weight: 600; color: var(--muted); background: rgb(255 255 255 / .9); padding: 0 4px; border-radius: 4px; }
+  .range-pill { display: inline-flex; background: var(--fill); border-radius: 999px; padding: 2px; gap: 2px; }
+  .range-pill button { border: 0; background: transparent; color: var(--muted); padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; }
+  .range-pill button.on { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
   .trend-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 128px; position: relative; z-index: 1; }
+  .trend-bars.cols-12 { grid-template-columns: repeat(12, 1fr); gap: 3px; }
   .tbar-col {
     border: 0; background: transparent; padding: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-    gap: 6px; height: 100%; border-radius: 10px;
+    gap: 6px; height: 100%; border-radius: 10px; min-width: 0;
   }
-  .tbar-val { font-size: .7rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .15s; }
+  .tbar-val { font-size: .7rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .15s, opacity .15s; }
+  .cols-12 .tbar-val { font-size: .58rem; opacity: 0; }
+  .cols-12 .tbar-col.active .tbar-val, .cols-12 .tbar-col:hover .tbar-val { opacity: 1; }
   .tbar-track { width: 100%; max-width: 34px; height: 86px; display: flex; align-items: flex-end; justify-content: center; }
+  .cols-12 .tbar-track { max-width: 18px; }
   .tbar-fill { width: 100%; border-radius: 10px 10px 6px 6px; min-height: 6px; transition: height .32s cubic-bezier(.22,1,.36,1), background .2s, opacity .2s; opacity: .32; }
   .tbar-col:hover .tbar-fill { opacity: .58; }
   .tbar-col.active .tbar-fill { opacity: 1; box-shadow: 0 4px 12px rgb(0 0 0 / .12); }
   .tbar-col.active .tbar-val { color: var(--fg); font-weight: 700; }
   .tbar-lbl { font-size: .74rem; font-weight: 500; color: var(--muted); padding: 2px 7px; border-radius: 999px; transition: background .15s, color .15s; }
+  .cols-12 .tbar-lbl { font-size: .64rem; padding: 2px 3px; }
   .tbar-col.active .tbar-lbl { background: var(--fg); color: #fff; font-weight: 600; }
 
   /* Per-account monthly flow card */
@@ -293,19 +318,40 @@
   .tx .end.pindah { color: var(--muted); }
   .cat-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 
-  /* Floating add button */
-  .fab {
-    position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 10;
-    border: 0; border-radius: 999px; padding: 14px 26px;
-    background: var(--accent); color: #fff; font-weight: 600; font-size: 1rem;
-    box-shadow: 0 6px 20px rgb(0 122 255 / .32);
-    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  /* Floating Bottom Dock (Home · Flow + Add) */
+  .dock-wrap {
+    position: fixed; left: 0; right: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 10;
+    display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
     transition: opacity .15s, transform .15s;
   }
-  .fab svg { width: 18px; height: 18px; }
-  .fab:active { transform: translateX(-50%) scale(.97); }
-  body.modal-open .fab { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+  body.modal-open .dock-wrap { opacity: 0; pointer-events: none; transform: translateY(18px); }
+  .dock {
+    pointer-events: auto; width: 100%; max-width: 360px;
+    background: rgb(255 255 255 / .9);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgb(0 0 0 / .08); border-radius: 999px; padding: 5px 6px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .12);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dock-tabs { display: grid; grid-template-columns: repeat(2, 1fr); flex: 1; gap: 4px; }
+  .dock-btn {
+    border: 0; background: transparent; color: var(--muted);
+    border-radius: 999px; padding: 8px 10px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: .86rem; font-weight: 600; transition: background .15s, color .15s;
+  }
+  .dock-btn svg { width: 18px; height: 18px; }
+  .dock-btn.on { background: #eef5ff; color: var(--accent); }
+  .dock-add {
+    border: 0; background: var(--accent); color: #fff;
+    width: 46px; height: 46px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px rgb(0 122 255 / .34);
+    transition: transform .1s;
+  }
+  .dock-add:active { transform: scale(.94); }
+  .dock-add svg { width: 22px; height: 22px; }
 
   /* Sheets */
   .scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .34); display: grid; place-items: end center; z-index: 30; }
@@ -407,7 +453,10 @@
 
 <div class="wrap">
   <header class="top">
-    <h1>My Money</h1>
+    <div class="title-block">
+      <h1>My Money</h1>
+      <span class="offline-mini neutral" id="offlinePill"><span class="pill-dot" aria-hidden="true"></span><span id="offlineBadge">PWA</span></span>
+    </div>
     <div class="top-actions">
       <button class="round muted-icon" id="openSettings" type="button" aria-label="Offline and backup settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -418,173 +467,195 @@
     </div>
   </header>
 
-  <div class="pill neutral" id="offlinePill">
-    <div class="pill-left">
-      <span class="pill-dot" aria-hidden="true"></span>
-      <span id="offlineText">Preparing offline cache…</span>
-    </div>
-    <span class="pill-badge" id="offlineBadge">PWA</span>
-  </div>
-
-  <div class="hero">
-    <div class="hero-top">
-      <div class="hero-left">
-        <span>Total money</span>
-        <button class="eye" id="eye" type="button" aria-label="Hide balances" aria-pressed="false"></button>
+  <!-- ==================== TAB 1: HOME ==================== -->
+  <div class="tab-view" id="viewHome">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-left">
+          <span>Total money</span>
+          <button class="eye" id="eye" type="button" aria-label="Hide balances" aria-pressed="false"></button>
+        </div>
+        <button class="backup-tag" id="backupTag" type="button"></button>
       </div>
-      <button class="backup-tag" id="backupTag" type="button"></button>
+      <div class="total num" id="sTotal">RM 0.00</div>
+      <div class="hero-sub">
+        <span>Banks <b class="num" id="sBank">RM 0.00</b></span>
+        <span>Investments <b class="num" id="sAsb">RM 0.00</b></span>
+      </div>
     </div>
-    <div class="total num" id="sTotal">RM 0.00</div>
-    <div class="hero-sub">
-      <span>Banks <b class="num" id="sBank">RM 0.00</b></span>
-      <span>Investments <b class="num" id="sAsb">RM 0.00</b></span>
-    </div>
+
+    <section class="group">
+      <div class="group-head">
+        <span class="group-title">Accounts</span>
+        <span class="group-hint">Tap to edit</span>
+      </div>
+      <div id="accountList"></div>
+    </section>
+
+    <section class="group">
+      <div class="month">
+        <h2 id="monthLabel"></h2>
+        <div class="arrows">
+          <button class="round" id="prevMonth" type="button" aria-label="Previous month">‹</button>
+          <button class="round" id="nextMonth" type="button" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="trio">
+          <div><small>Spent</small><b class="num" id="sSpent">RM 0.00</b></div>
+          <div><small>Income</small><b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b></div>
+          <div><small>Investment</small><b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b></div>
+        </div>
+        <div class="netflow-box" id="netflowBox">
+          <div class="netflow-top">
+            <span class="netflow-label">Net cashflow</span>
+            <div class="netflow-right">
+              <span class="ratio-pill num" id="ratioPill" hidden></span>
+              <span class="netflow-val num" id="sNet">RM 0.00</span>
+            </div>
+          </div>
+          <div class="flow-bar" id="flowBar">
+            <div class="fb-spent" id="fbSpent" style="width:0%"></div>
+            <div class="fb-invest" id="fbInvest" style="width:0%"></div>
+            <div class="fb-free" id="fbFree" style="width:0%"></div>
+          </div>
+          <div class="flow-legend num" id="flowLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-head">
+        <span class="group-title">Spending by category</span>
+        <span class="group-hint">Tap slice to filter</span>
+      </div>
+      <div class="chart">
+        <div class="donut">
+          <svg viewBox="0 0 200 200" id="donutSvg" role="img" aria-label="Spending by category"></svg>
+          <div class="centre" id="donutCentre"></div>
+        </div>
+        <div class="legend" id="catList"></div>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-head">
+        <span class="group-title">Transactions</span>
+        <span class="group-hint">Tap to edit</span>
+      </div>
+      <div class="filters" id="txFilters">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="search-input" id="txSearch" type="search" placeholder="Search notes, category, or bank…" autocomplete="off" aria-label="Search transactions">
+        </div>
+        <div class="chips" id="filterChips"></div>
+      </div>
+      <div class="acc-flow-card" id="accFlowCard" hidden>
+        <div class="acc-flow-head">
+          <strong id="accFlowName">Account Flow</strong>
+          <span id="accFlowMonth"></span>
+        </div>
+        <div class="acc-flow-grid num">
+          <div class="acc-flow-cell">
+            <small>In</small>
+            <b id="accFlowIn" style="color:var(--income)">+RM 0.00</b>
+          </div>
+          <div class="acc-flow-cell">
+            <small>Out</small>
+            <b id="accFlowOut" style="color:var(--danger)">−RM 0.00</b>
+          </div>
+          <div class="acc-flow-cell">
+            <small>Net Change</small>
+            <b id="accFlowNet">RM 0.00</b>
+          </div>
+        </div>
+      </div>
+      <div class="tx-days" id="txList"></div>
+    </section>
   </div>
 
-  <section class="group">
-    <div class="group-head">
-      <span class="group-title">Accounts</span>
-      <span class="group-hint">Tap to edit</span>
-    </div>
-    <div class="list" id="accountList"></div>
-  </section>
-
-  <section class="group">
+  <!-- ==================== TAB 2: FLOW (TREND 6M/12M + MONEY FLOW) ==================== -->
+  <div class="tab-view" id="viewFlow" hidden>
     <div class="month">
-      <h2 id="monthLabel"></h2>
+      <h2 id="flowMonthLabel"></h2>
       <div class="arrows">
-        <button class="round" id="prevMonth" type="button" aria-label="Previous month">‹</button>
-        <button class="round" id="nextMonth" type="button" aria-label="Next month">›</button>
+        <button class="round" id="prevMonthFlow" type="button" aria-label="Previous month">‹</button>
+        <button class="round" id="nextMonthFlow" type="button" aria-label="Next month">›</button>
       </div>
     </div>
-    <div class="summary-card">
-      <div class="trio">
-        <div><small>Spent</small><b class="num" id="sSpent">RM 0.00</b></div>
-        <div><small>Income</small><b class="num" id="sIncome" style="color:var(--income)">RM 0.00</b></div>
-        <div><small>Investment</small><b class="num" id="sSaved" style="color:var(--asb)">RM 0.00</b></div>
+
+    <section class="group">
+      <div class="group-head">
+        <span class="group-title" id="trendTitle">6-Month Trend</span>
+        <div class="range-pill" id="rangePill" role="tablist" aria-label="Trend range">
+          <button type="button" data-range="6" class="on">6M</button>
+          <button type="button" data-range="12">12M</button>
+        </div>
       </div>
-      <div class="netflow-box" id="netflowBox">
-        <div class="netflow-top">
-          <span class="netflow-label">Net cashflow</span>
-          <div class="netflow-right">
-            <span class="ratio-pill num" id="ratioPill" hidden></span>
-            <span class="netflow-val num" id="sNet">RM 0.00</span>
+      <div class="card-pad" style="gap:14px;">
+        <div class="trend-seg" id="trendSeg" role="tablist" aria-label="Trend metric">
+          <button type="button" data-metric="spent" class="on">Spent</button>
+          <button type="button" data-metric="income">Income</button>
+          <button type="button" data-metric="invest">Invest</button>
+          <button type="button" data-metric="net">Net</button>
+        </div>
+        <div class="trend-top">
+          <div class="trend-kpi">
+            <small id="trendKpiLabel">This Month · Spent</small>
+            <div class="trend-kpi-row">
+              <strong class="num" id="trendKpiVal">RM 0.00</strong>
+              <span class="trend-delta num" id="trendDelta" hidden></span>
+            </div>
           </div>
+          <div class="trend-avg num" id="trendAvg">6-mo avg<br><b>RM 0</b></div>
         </div>
-        <div class="flow-bar" id="flowBar">
-          <div class="fb-spent" id="fbSpent" style="width:0%"></div>
-          <div class="fb-invest" id="fbInvest" style="width:0%"></div>
-          <div class="fb-free" id="fbFree" style="width:0%"></div>
+        <div class="trend-bars-wrap">
+          <div class="trend-avg-line" id="trendAvgLine"><span class="trend-avg-tag num" id="trendAvgTag">avg</span></div>
+          <div class="trend-bars" id="trendBars"></div>
         </div>
-        <div class="flow-legend num" id="flowLegend"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="group">
-    <div class="group-head">
-      <span class="group-title">Money Flow</span>
-      <span class="group-hint">Tap flow to inspect</span>
-    </div>
-    <div class="card-pad" id="sankeyCard">
-      <div class="sankey-wrap" id="sankeyWrap">
-        <svg class="sankey-svg" id="sankeySvg" viewBox="0 0 520 250" role="img" aria-label="Monthly money flow"></svg>
+    <section class="group">
+      <div class="group-head">
+        <span class="group-title">Money Flow</span>
+        <span class="group-hint">Tap flow to inspect</span>
       </div>
-      <div class="sankey-tip" id="sankeyTip">
-        <span>Tap any flow path to see exact amount.</span>
-        <strong class="num"></strong>
-      </div>
-      <div class="transfer-strip" id="transferStrip" hidden>
-        <div class="transfer-strip-head">Internal Transfers</div>
-        <div class="transfer-pills" id="transferPills"></div>
-      </div>
-      <div class="empty" id="sankeyEmpty" hidden>Record income, expenses, or transfers to see your money flow.</div>
-    </div>
-  </section>
-
-  <section class="group">
-    <div class="group-head">
-      <span class="group-title">6-Month Trend</span>
-      <span class="group-hint">Tap month to jump</span>
-    </div>
-    <div class="card-pad" style="gap:14px;">
-      <div class="trend-seg" id="trendSeg" role="tablist" aria-label="Trend metric">
-        <button type="button" data-metric="spent" class="on">Spent</button>
-        <button type="button" data-metric="income">Income</button>
-        <button type="button" data-metric="invest">Invest</button>
-        <button type="button" data-metric="net">Net</button>
-      </div>
-      <div class="trend-top">
-        <div class="trend-kpi">
-          <small id="trendKpiLabel">This Month · Spent</small>
-          <div class="trend-kpi-row">
-            <strong class="num" id="trendKpiVal">RM 0.00</strong>
-            <span class="trend-delta num" id="trendDelta" hidden></span>
-          </div>
+      <div class="card-pad" id="sankeyCard">
+        <div class="sankey-wrap" id="sankeyWrap">
+          <svg class="sankey-svg" id="sankeySvg" viewBox="0 0 520 250" role="img" aria-label="Monthly money flow"></svg>
         </div>
-        <div class="trend-avg num" id="trendAvg">6-mo avg<br><b>RM 0</b></div>
-      </div>
-      <div class="trend-bars-wrap">
-        <div class="trend-avg-line" id="trendAvgLine"><span class="trend-avg-tag num" id="trendAvgTag">avg</span></div>
-        <div class="trend-bars" id="trendBars"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="group">
-    <div class="group-head">
-      <span class="group-title">Spending by category</span>
-      <span class="group-hint">Tap slice to filter</span>
-    </div>
-    <div class="chart">
-      <div class="donut">
-        <svg viewBox="0 0 200 200" id="donutSvg" role="img" aria-label="Spending by category"></svg>
-        <div class="centre" id="donutCentre"></div>
-      </div>
-      <div class="legend" id="catList"></div>
-    </div>
-  </section>
-
-  <section class="group">
-    <div class="group-head">
-      <span class="group-title">Transactions</span>
-      <span class="group-hint">Tap to edit</span>
-    </div>
-    <div class="filters" id="txFilters">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input class="search-input" id="txSearch" type="search" placeholder="Search notes, category, or bank…" autocomplete="off" aria-label="Search transactions">
-      </div>
-      <div class="chips" id="filterChips"></div>
-    </div>
-    <div class="acc-flow-card" id="accFlowCard" hidden>
-      <div class="acc-flow-head">
-        <strong id="accFlowName">Account Flow</strong>
-        <span id="accFlowMonth"></span>
-      </div>
-      <div class="acc-flow-grid num">
-        <div class="acc-flow-cell">
-          <small>In</small>
-          <b id="accFlowIn" style="color:var(--income)">+RM 0.00</b>
+        <div class="sankey-tip" id="sankeyTip">
+          <span>Tap any flow path to see exact amount.</span>
+          <strong class="num"></strong>
         </div>
-        <div class="acc-flow-cell">
-          <small>Out</small>
-          <b id="accFlowOut" style="color:var(--danger)">−RM 0.00</b>
+        <div class="transfer-strip" id="transferStrip" hidden>
+          <div class="transfer-strip-head">Internal Transfers</div>
+          <div class="transfer-pills" id="transferPills"></div>
         </div>
-        <div class="acc-flow-cell">
-          <small>Net Change</small>
-          <b id="accFlowNet">RM 0.00</b>
-        </div>
+        <div class="empty" id="sankeyEmpty" hidden>Record income, expenses, or transfers to see your money flow.</div>
       </div>
-    </div>
-    <div class="tx-days" id="txList"></div>
-  </section>
+    </section>
+  </div>
 </div>
 
-<button class="fab" id="fab" type="button">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-  Add Transaction
-</button>
+<div class="dock-wrap">
+  <nav class="dock" aria-label="Main navigation">
+    <div class="dock-tabs" id="dockTabs">
+      <button type="button" class="dock-btn on" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="flow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Flow</span>
+      </button>
+    </div>
+    <button class="dock-add" id="fab" type="button" aria-label="Add Transaction">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </nav>
+</div>
 
 <!-- Add / Edit Transaction sheet -->
 <div class="scrim" id="txScrim" hidden>
@@ -836,35 +907,30 @@
 
   function renderStatus() {
     const pill = $('offlinePill');
-    const txt = $('offlineText');
     const badge = $('offlineBadge');
     const online = navigator.onLine;
 
     if (!online) {
-      pill.className = 'pill offline';
-      txt.textContent = 'Offline mode · changes saved on this device';
-      badge.textContent = 'OFFLINE';
+      pill.className = 'offline-mini offline';
+      badge.textContent = 'Offline';
       $('setOfflineTitle').textContent = 'Currently Offline (Working Normally)';
       $('setOfflineState').textContent = 'Offline';
       $('setOfflineState').style.color = 'var(--warn)';
     } else if (swReady) {
-      pill.className = 'pill';
-      txt.textContent = 'Offline-ready · works without Wi-Fi or data';
-      badge.textContent = 'CACHED';
+      pill.className = 'offline-mini';
+      badge.textContent = 'Offline-ready';
       $('setOfflineTitle').textContent = 'Ready for offline use';
       $('setOfflineState').textContent = 'Cached';
       $('setOfflineState').style.color = 'var(--income)';
     } else if (location.protocol === 'file:') {
-      pill.className = 'pill neutral';
-      txt.textContent = 'Opened from local file · saved on this device';
-      badge.textContent = 'LOCAL';
+      pill.className = 'offline-mini neutral';
+      badge.textContent = 'Local';
       $('setOfflineTitle').textContent = 'Local File Mode';
       $('setOfflineState').textContent = 'Local';
       $('setOfflineState').style.color = 'var(--muted)';
     } else {
-      pill.className = 'pill neutral';
-      txt.textContent = 'Preparing offline cache…';
-      badge.textContent = 'PWA';
+      pill.className = 'offline-mini neutral';
+      badge.textContent = 'Caching…';
       $('setOfflineTitle').textContent = 'Caching app for offline use…';
       $('setOfflineState').textContent = 'Loading';
       $('setOfflineState').style.color = 'var(--muted)';
@@ -934,16 +1000,30 @@
 
   // ---------- UI State & Render ----------
   const ui = {
+    tab: 'home',
     month: today().slice(0, 7),
     activeCat: null,
     filterAcc: 'all',
     search: '',
     trendMetric: 'spent',
+    trendRange: 6,
     editingTxId: null,
     editingAccId: null,
     confirmAccDel: false,
     selectedCat: CATEGORIES[0]
   };
+
+  function switchTab(tab) {
+    ui.tab = tab;
+    $('viewHome').hidden = tab !== 'home';
+    $('viewFlow').hidden = tab !== 'flow';
+    $('dockTabs').querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  $('dockTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tab]'); if (!btn) return;
+    switchTab(btn.dataset.tab);
+  });
 
   function render() {
     const accounts = [...base.akaun].sort((a, b) => (a.jenis === b.jenis ? (a.dicipta || 0) - (b.dicipta || 0) : a.jenis === 'asb' ? 1 : -1));
@@ -962,24 +1042,30 @@
     $('sBank').textContent = money(bank);
     $('sAsb').textContent = money(asb);
 
-    // Accounts
-    const rows = accounts.map(a => {
-      const b = bal(a);
-      const ini = esc(a.nama.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '•');
-      return `<button type="button" class="row" data-acc="${esc(a.id)}">
-        <span class="badge ${a.jenis === 'asb' ? 'asb' : ''}" aria-hidden="true">${ini}</span>
-        <span class="main"><strong>${esc(a.nama)}</strong><small>${a.jenis === 'asb' ? 'Investment' : 'Bank / e-wallet'}</small></span>
-        <span class="end num ${b < 0 && !hidden ? 'neg' : ''}">${money(b)}</span><span class="chev" aria-hidden="true">›</span></button>`;
-    }).join('');
-    const emptyAcc = accounts.length ? '' : '<div class="empty">Add each bank with its current balance, and an investment account to track savings.</div>';
-    $('accountList').innerHTML = emptyAcc + rows + '<button type="button" class="row link" id="addAccountRow">+ Add Account</button>';
+    // Accounts (compact 2-column grid)
+    if (!accounts.length) {
+      $('accountList').innerHTML = '<div class="list"><div class="empty">Add each bank with its current balance, and an investment account to track savings.</div><button type="button" class="row link" id="addAccountRow">+ Add Account</button></div>';
+    } else {
+      const tiles = accounts.map(a => {
+        const b = bal(a);
+        const ini = esc(a.nama.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '•');
+        return `<button type="button" class="acc-tile" data-acc="${esc(a.id)}">
+          <div class="acc-tile-top"><span class="badge ${a.jenis === 'asb' ? 'asb' : ''}" aria-hidden="true">${ini}</span><span class="acc-tile-name">${esc(a.nama)}</span></div>
+          <div class="acc-tile-bal num ${b < 0 && !hidden ? 'neg' : ''}">${money(b)}</div></button>`;
+      }).join('');
+      const fullCls = accounts.length % 2 === 0 ? ' full' : '';
+      $('accountList').innerHTML = `<div class="acc-grid">${tiles}<button type="button" class="acc-tile add-tile${fullCls}" id="addAccountRow">+ Add Account</button></div>`;
+    }
 
     // Month summary
     const [y, m] = ui.month.split('-').map(Number);
     const nowKey = today().slice(0, 7);
     const thisMonth = ui.month === nowKey;
-    $('monthLabel').textContent = thisMonth ? 'This Month' : `${MONTHS[m - 1]} ${y}`;
+    const mTitle = thisMonth ? 'This Month' : `${MONTHS[m - 1]} ${y}`;
+    $('monthLabel').textContent = mTitle;
+    $('flowMonthLabel').textContent = mTitle;
     $('nextMonth').disabled = ui.month >= nowKey;
+    $('nextMonthFlow').disabled = ui.month >= nowKey;
 
     const asbIds = new Set(accounts.filter(a => a.jenis === 'asb').map(a => a.id));
     const monthTx = txs.filter(t => (t.tarikh || '').startsWith(ui.month));
@@ -1333,13 +1419,20 @@
     render();
   });
 
+  $('rangePill').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-range]'); if (!btn) return;
+    ui.trendRange = Number(btn.dataset.range);
+    $('rangePill').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+    render();
+  });
+
   function renderTrend(txs, asbIds, nowKey) {
     const meta = TREND_META[ui.trendMetric];
-    // Anchor 6-month window to current real month unless user navigated earlier than window
-    const minDefault = addMonths(nowKey, -5);
-    const endKey = ui.month < minDefault ? addMonths(ui.month, 5) : nowKey;
+    const count = ui.trendRange;
+    const minDefault = addMonths(nowKey, -(count - 1));
+    const endKey = ui.month < minDefault ? addMonths(ui.month, count - 1) : nowKey;
     const months = [];
-    for (let i = -5; i <= 0; i++) {
+    for (let i = -(count - 1); i <= 0; i++) {
       const ym = addMonths(endKey, i);
       const [yy, mm] = ym.split('-').map(Number);
       const totals = calcMonthTotals(ym, txs, asbIds);
@@ -1352,10 +1445,11 @@
     const maxVal = Math.max(...months.map(d => Math.max(0, d.val)), 10000);
     const avgVal = months.reduce((s, d) => s + d.val, 0) / months.length;
 
+    $('trendTitle').textContent = `${count}-Month Trend`;
     $('trendKpiLabel').textContent = `${cur.ym === nowKey ? 'This Month' : cur.label} · ${meta.label}`;
     $('trendKpiVal').textContent = (cur.val < 0 ? '−' : '') + fmt(Math.abs(cur.val));
     $('trendKpiVal').style.color = cur.val < 0 ? 'var(--danger)' : meta.color;
-    $('trendAvg').innerHTML = `6-mo avg<br><b>${fmtShort(avgVal)}</b>`;
+    $('trendAvg').innerHTML = `${count}-mo avg<br><b>${fmtShort(avgVal)}</b>`;
 
     const deltaEl = $('trendDelta');
     if (prev && Math.abs(prev.val) > 0) {
@@ -1374,15 +1468,18 @@
     $('trendAvgLine').style.bottom = avgPx + 'px';
     $('trendAvgTag').textContent = 'avg ' + fmtShort(avgVal);
 
-    $('trendBars').innerHTML = months.map(d => {
+    const barsEl = $('trendBars');
+    barsEl.className = 'trend-bars' + (count === 12 ? ' cols-12' : '');
+    barsEl.innerHTML = months.map(d => {
       const rmVal = Math.round(d.val / 100);
       const compact = Math.abs(rmVal) >= 1000 ? (rmVal / 1000).toFixed(1) + 'k' : String(rmVal);
       const hPct = d.val > 0 ? Math.max(7, Math.round((d.val / maxVal) * 100)) : 5;
       const barCol = d.val < 0 ? '#d70015' : meta.color;
-      return `<button type="button" class="tbar-col ${d.ym === ui.month ? 'active' : ''}" data-tmonth="${d.ym}">
+      const lbl = count === 12 ? d.short[0] : d.short;
+      return `<button type="button" class="tbar-col ${d.ym === ui.month ? 'active' : ''}" data-tmonth="${d.ym}" title="${d.label}: ${fmtShort(d.val)}">
         <span class="tbar-val num">${compact}</span>
         <div class="tbar-track"><div class="tbar-fill" style="height:${hPct}%;background:${barCol};"></div></div>
-        <span class="tbar-lbl">${d.short}</span>
+        <span class="tbar-lbl">${lbl}</span>
       </button>`;
     }).join('');
   }
@@ -1442,6 +1539,8 @@
   }
   $('prevMonth').addEventListener('click', () => shiftMonth(-1));
   $('nextMonth').addEventListener('click', () => shiftMonth(1));
+  $('prevMonthFlow').addEventListener('click', () => shiftMonth(-1));
+  $('nextMonthFlow').addEventListener('click', () => shiftMonth(1));
 
   $('txSearch').addEventListener('input', (e) => { ui.search = e.target.value; render(); });
   $('filterChips').addEventListener('click', (e) => {
